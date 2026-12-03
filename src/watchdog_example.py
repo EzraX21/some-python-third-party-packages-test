@@ -1,6 +1,8 @@
-from watchdog.observers import Observer
-from watchdog.events import FileSystemEventHandler
 import time
+
+from watchdog.events import FileSystemEventHandler
+from watchdog.observers import Observer
+
 
 class Handler(FileSystemEventHandler):
     def on_modified(self, event):
@@ -8,6 +10,7 @@ class Handler(FileSystemEventHandler):
 
     def on_created(self, event):
         print(f"Created: {event.src_path}")
+
 
 observer = Observer()
 observer.schedule(Handler(), path=".", recursive=True)
